@@ -17,11 +17,13 @@ def _format_deployed_at() -> str:
         return datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     try:
         ts_ms = int(raw)
+        if ts_ms < 0:
+            return "unknown"
         return datetime.fromtimestamp(ts_ms / 1000, tz=timezone.utc).strftime(
             "%Y-%m-%d %H:%M UTC"
         )
-    except (ValueError, TypeError):
-        return raw
+    except (ValueError, OverflowError, OSError):
+        return "unknown"
 
 
 def _meta() -> dict:
